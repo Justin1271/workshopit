@@ -11,18 +11,35 @@ export default function Login({ onLogin }) {
   const trimite = async () => {
     const user = await Api.login(email.trim(), parola)
     if (!user) return setMesaj('Email sau parola gresite.')
-    onLogin(user)          // anunta App ca utilizatorul s-a logat
+    onLogin(user)
     navigate('/profile')
   }
 
   return (
-    <div className="panou form-card">
-      <h3>Bine ai revenit, influencer IT!</h3>
-      <input placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <input type="password" placeholder="Parola" value={parola} onChange={(e) => setParola(e.target.value)} />
-      <button className="btn btn-alb" onClick={trimite}>Log in</button>
+    <div className="auth-card">
+      <h2>Bine ai revenit influencer IT!</h2>
+
+      <div className="auth-camp">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.5">
+          <rect x="2" y="5" width="20" height="14" />
+          <path d="M2 5l10 8 10-8" />
+        </svg>
+        <input placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
+      </div>
+
+      <div className="auth-camp">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.5">
+          <rect x="5" y="11" width="14" height="10" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+        <input type="password" placeholder="Password" value={parola} onChange={(e) => setParola(e.target.value)} />
+      </div>
+
+      <button className="auth-btn" onClick={trimite}>Log in</button>
       <p className="mesaj">{mesaj}</p>
-      <Link to="/register" style={{ color: '#fff' }}>Nu ai cont? Register</Link>
+
+      <a href="#" className="auth-link">Forgot password</a>
+      <p className="auth-jos">No account? Press here to <Link to="/register">sign up</Link>.</p>
     </div>
   )
 }

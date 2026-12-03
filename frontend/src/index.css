@@ -9,16 +9,20 @@ body {
 
 
 .navbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
-  background:var(--albastru); padding:10px 24px; border-radius:0 0 18px 18px; box-shadow:0 3px 8px rgba(0,0,0,.25); }
+  background:var(--albastru); padding:10px 24px; border-radius:0 0 18px 18px; box-shadow:0 3px 8px rgba(0,0,0,.25);   position: relative;
+  z-index: 10; }
 .navbar .logo { color:#fff; font-weight:bold; font-size:20px; text-decoration:none; }
 .navbar nav a { color:#fff; text-decoration:none; font-size:14px; margin-left:12px; padding:4px 10px; border:1px solid transparent; border-radius:4px; }
-.navbar nav a.activ { border-color:#fff; }   
+.navbar nav a.activ { border-color:#fff; } 
+.hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }  
 
 .hero { min-height:340px; display:flex; align-items:center; justify-content:center; font-size:80px; }
 .banner { background:var(--albastru); color:#fff; text-align:center; font-size:24px; font-weight:bold; padding:22px; }
-.footer { text-align:center; padding:30px 10px; font-size:14px; }
-.footer a { margin:0 10px; color:var(--albastru); font-weight:bold; text-decoration:none; }
-
+.footer { text-align: center; padding: 30px 10px; font-size: 14px; }
+.footer-contact { margin: 0 0 16px; }
+.footer-icons { position: relative; width: 60%; max-width: 280px; margin: 0 auto; }
+.footer-icons img { display: block; width: 100%; height: auto; }
+.footer-icons a { position: absolute; top: 0; width: 25%; height: 100%; }
 
 .panou { background:var(--albastru); color:#fff; border-radius:16px; padding:20px; }
 .panou h2 { text-align:center; }
@@ -30,7 +34,7 @@ body {
 .card h4 { margin:8px 0 2px; }
 .tag { background:var(--gri); border-radius:10px; padding:1px 8px; font-size:11px; margin-right:4px; }
 .like { background:none; border:none; color:#fff; cursor:pointer; font-size:16px; }
-.like.activ { color:gold; }  /* aspectul se schimba cand ai dat like */
+.like.activ { color:gold; }  
 
 
 .btn { background:var(--gri); color:#fff; border:none; border-radius:6px; padding:8px 14px; cursor:pointer; }
@@ -68,7 +72,80 @@ body {
 }
 body { overflow-x: hidden; }
 
+.fundal-pagini {
+  min-height: calc(100vh - 54px);
+  background: url('./assets/bg-pagini.png') center / cover no-repeat;
+}
+
 @media (max-width: 800px) {
   .layout { flex-direction: column; }
-  .home { aspect-ratio: auto; min-height: 130vh; background-image: url('./assets/bg-mobil.png'); background-size: cover; }
+  .home {
+    aspect-ratio: auto;
+    min-height: 130vh;
+    background-image: url('./assets/bg-mobil.png');
+    background-size: cover;
+  }
+  .fundal-pagini { background-image: url('./assets/bg-mobil.png'); }
+    .hamburger { display: block; }
+  .navbar nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 16px;
+    flex-direction: column;
+    background: var(--albastru);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .3);
+    padding: 6px 0;
+  }
+  .navbar nav.deschis { display: flex; }
+  .navbar nav a { margin: 0; padding: 10px 28px; }
 }
+
+.auth-card {
+  width: 90%;
+  max-width: 405px;
+  margin: 60px auto;
+  padding: 28px 30px;
+  box-sizing: border-box;
+  background: var(--albastru);
+  color: #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .3);
+  text-align: center;
+  font-weight: bold;
+}
+.auth-card h2 { margin: 0 0 28px; font-size: 22px; }
+.auth-camp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid rgba(255, 255, 255, .6);
+  margin: 18px 0;
+  padding: 4px 0;
+}
+.auth-camp input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 13px;
+  font-family: inherit;
+}
+.auth-camp input::placeholder { color: #fff; }
+.auth-btn {
+  background: #2f2a2d;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 48px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 14px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, .3);
+}
+.auth-link { color: #fff; font-size: 13px; text-decoration: underline; }
+.auth-jos { font-size: 13px; }
+.auth-jos a { color: #8fa6ff; }

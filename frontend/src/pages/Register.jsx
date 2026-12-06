@@ -30,9 +30,12 @@ export default function Register() {
   const trimite = async () => {
     if (!date.nume || !date.email || !date.parola) return setMesaj('Completeaza toate campurile.')
     if (date.parola !== date.parola2) return setMesaj('Parolele nu coincid.')
-    const ok = await Api.register(date.nume, date.telefon, date.email.trim(), date.parola)
-    if (ok) navigate('/login')
-    else setMesaj('Exista deja un cont cu acest email.')
+    try {
+      await Api.register(date.nume, date.telefon, date.email.trim(), date.parola)
+      navigate('/login')
+    } catch (err) {
+      setMesaj(err.message)
+    }
   }
 
   return (

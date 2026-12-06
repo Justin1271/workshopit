@@ -9,10 +9,13 @@ export default function Login({ onLogin }) {
   const navigate = useNavigate()
 
   const trimite = async () => {
-    const user = await Api.login(email.trim(), parola)
-    if (!user) return setMesaj('Email sau parola gresite.')
-    onLogin(user)
-    navigate('/profile')
+    try {
+      const user = await Api.login(email.trim(), parola)
+      onLogin(user)
+      navigate('/profile')
+    } catch (err) {
+      setMesaj(err.message)
+    }
   }
 
   return (
